@@ -1,0 +1,22 @@
+# Compiled class files
+bin/
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# Eclipse metadata (keep .project and .classpath for team sharing)
+.metadata/
+.recommenders/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.loadpath
+
+# OS files
+.DS_Store
+Thumbs.db
