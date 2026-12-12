@@ -8,7 +8,7 @@
 - **Membre 2 :** Moncef — Patron Stratégie & `Client`
 - **Membre 3 :** Moh — Patron Observateur & Cœur métier (`Seance`, `Reservation`, `Billet`)
 - **Membre 4 :** Youcef — Patron Singleton (`GestionnaireCinema`) & Contrôleurs MVC
-- **Membre 5 :** Sifou — Vues MVC, Observateurs UI, `Application` & Intégration finale
+- **Membre 5 :** Sifou — Vues Console MVC, Observateurs Console, `Application` & Intégration finale
 
 ---
 

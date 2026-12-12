@@ -20,7 +20,7 @@ L'application est un **système de réservation de places de cinéma** en mode c
    - **Composite** (`modele.composite.ElementSalle`, `Siege`, `ZoneSalle`)
    - **Observateur** (`modele.observateur.Sujet`, `Observateur`, `Seance`, `VueSalle`, `AfficheurNotification`)
 
-> **Portée :** Application console pure Java (bibliothèque standard uniquement, aucune base de données ni dépendance externe). Les données initiales (films, salles hiérarchiques, séances, clients) sont chargées en mémoire au démarrage dans `Application.java`.
+> **Portée :** Application **100% ligne de commande (console pure Java, sans interface graphique Swing/JavaFX)**, bibliothèque standard uniquement, aucune base de données ni dépendance externe. Les données initiales (films, salles hiérarchiques, séances, clients) sont chargées en mémoire au démarrage dans `Application.java`.
 
 ---
 
@@ -285,7 +285,7 @@ La charge est découpée de sorte qu'**aucun fichier Java n'est partagé entre d
 | **Membre 2 — Moncef** ([#2](https://github.com/riadhakuma/cinema-booking-gl2/issues/2)) | **Tarification & Patron Stratégie** | `modele/strategie/StrategieTarif.java`<br>`modele/strategie/TarifNormal.java`<br>`modele/strategie/TarifEtudiant.java`<br>`modele/strategie/TarifVIP.java`<br>`modele/strategie/TarifEnfant.java`<br>`modele/entites/Client.java` | UML : bloc **Stratégie** + `Client`<br>Rapport : §3.2 Stratégie (OCP/DIP) |
 | **Membre 3 — Moh** ([#3](https://github.com/riadhakuma/cinema-booking-gl2/issues/3)) | **Séance, Réservation & Patron Observateur** | `modele/observateur/Observateur.java`<br>`modele/observateur/Sujet.java`<br>`modele/entites/Seance.java`<br>`modele/entites/Reservation.java`<br>`modele/entites/Billet.java` | UML : bloc **Observateur** + entités cœur<br>Rapport : §3.3 Observateur |
 | **Membre 4 — Youcef** ([#4](https://github.com/riadhakuma/cinema-booking-gl2/issues/4)) | **Singleton & Contrôleurs MVC** | `modele/singleton/GestionnaireCinema.java`<br>`controleur/ControleurCinema.java`<br>`controleur/ControleurReservation.java` | UML : **Singleton + Contrôleurs** + Diagramme de séquence (réservation)<br>Rapport : §3.4 Singleton & GRASP |
-| **Membre 5 — Sifou** ([#5](https://github.com/riadhakuma/cinema-booking-gl2/issues/5)) | **Vues MVC, Observateurs UI & Intégration** | `vue/VueConsole.java`<br>`vue/VueSalle.java`<br>`vue/AfficheurNotification.java`<br>`app/Application.java` | UML : **Diagramme de classes global** (`.asta` + PNG) + Cas d'utilisation<br>Rapport : §1, §2, §3.5, §4 & assemblage final |
+| **Membre 5 — Sifou** ([#5](https://github.com/riadhakuma/cinema-booking-gl2/issues/5)) | **Vues Console MVC, Observateurs Console & Intégration** | `vue/VueConsole.java`<br>`vue/VueSalle.java`<br>`vue/AfficheurNotification.java`<br>`app/Application.java` | UML : **Diagramme de classes global** (`.asta` + PNG) + Cas d'utilisation<br>Rapport : §1, §2, §3.5, §4 & assemblage final |
 
 ### 5.2 Fiches individuelles & Critères de "Done"
 
