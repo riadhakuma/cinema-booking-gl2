@@ -22,7 +22,45 @@
 <!-- Insérer les diagrammes Astah UML exportés depuis docs/uml/ -->
 
 ### 3.1 Patron Composite (`modele.composite`)
-<!-- TODO (Membre 1) -->
+
+**Problème :** Une salle de cinéma est structurée hiérarchiquement (*Salle → Zones → Rangées → Sièges*). On souhaite afficher le plan, compter les places totales/disponibles et rechercher un siège de manière uniforme, qu'on manipule un siège isolé ou toute une zone.
+
+**Solution (Variante « sécurité » du cours) :**
+- **`ElementSalle`** *(Composant)* : interface commune définissant `getNom()`, `afficher(String indentation)`, `compterDisponibles()`, `compterTotal()` et `rechercherSiege(String code)`.
+- **`Siege`** *(Feuille)* : représente un siège individuel (`code`, `reserve`). Gère `reserver()` (lève `IllegalStateException` si déjà réservé) et `liberer()`.
+- **`ZoneSalle`** *(Composite)* : contient une liste d'`ElementSalle` et délègue récursivement chaque opération à ses enfants. Les méthodes `ajouter()` et `retirer()` ne sont déclarées que dans `ZoneSalle` (variante sécurité, évitant de violer LSP).
+- **`Film`** *(Entité métier, `modele.entites`)* : encapsule `id`, `titre`, `genre`, `dureeMinutes` (> 0) et `synopsis`.
+
+```mermaid
+classDiagram
+    class ElementSalle {
+        <<interface>>
+        +getNom() String
+        +afficher(indentation : String) void
+        +compterDisponibles() int
+        +compterTotal() int
+        +rechercherSiege(code : String) Siege
+    }
+    class Siege {
+        -code : String
+        -reserve : boolean
+        +reserver() void
+        +liberer() void
+        +isReserve() boolean
+    }
+    class ZoneSalle {
+        -nom : String
+        -elements : List~ElementSalle~
+        +ajouter(e : ElementSalle) void
+        +retirer(e : ElementSalle) void
+        +getElements() List~ElementSalle~
+    }
+    ElementSalle <|.. Siege
+    ElementSalle <|.. ZoneSalle
+    ZoneSalle o--> ElementSalle
+```
+
+**Liens SOLID & GRASP :** Principe Ouvert/Fermé (**OCP**), **Polymorphisme** et **Forte cohésion** (GRASP).
 
 ### 3.2 Patron Stratégie (`modele.strategie`)
 <!-- TODO (Membre 2) -->
