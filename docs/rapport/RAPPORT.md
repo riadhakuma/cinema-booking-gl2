@@ -25,7 +25,73 @@
 <!-- TODO (Membre 1) -->
 
 ### 3.2 Patron Stratégie (`modele.strategie`)
-<!-- TODO (Membre 2) -->
+
+**Problème :** Le prix d'un billet dépend du tarif choisi par le client (Normal, Étudiant, VIP, Enfant). Coder ces variantes avec des blocs `if/else` ou `switch` dans `Reservation` ou `ControleurReservation` créerait un couplage fort et obligerait à modifier le code existant à chaque nouveau tarif.
+
+**Solution (Patron Stratégie & entité `Client`) :**
+- **`StrategieTarif`** *(Stratégie)* : interface déclarant `calculerPrix(double prixBase)` et `getNomTarif()`, et assurant la validation `prixBase >= 0` (`IllegalArgumentException` si négatif ou non fini).
+- **Stratégies concrètes (`modele.strategie`) :**
+  - `TarifNormal` : `prixBase * 1.00` — `"Normal"` (ex. `1000 DA → 1000 DA`)
+  - `TarifEtudiant` : `prixBase * 0.75` — `"Étudiant (-25%)"` (ex. `1000 DA → 750 DA`)
+  - `TarifVIP` : `prixBase * 1.40` — `"VIP (+40%)"` (ex. `1000 DA → 1400 DA`)
+  - `TarifEnfant` : `prixBase * 0.60` — `"Enfant (-40%)"` (ex. `1000 DA → 600 DA`)
+- **`Client`** *(Entité métier, `modele.entites`)* : encapsule `id`, `nom`, `email` (validés non vides) et `telephone`, avec getters et `toString()`.
+
+```mermaid
+classDiagram
+    class Reservation {
+        -strategieTarif : StrategieTarif
+        -client : Client
+        +calculerMontant() double
+        +setStrategieTarif(strategie : StrategieTarif) void
+    }
+    class StrategieTarif {
+        <<interface>>
+        +calculerPrix(prixBase : double) double
+        +getNomTarif() String
+    }
+    class TarifNormal {
+        +calculerPrix(prixBase : double) double
+        +getNomTarif() String
+    }
+    class TarifEtudiant {
+        +calculerPrix(prixBase : double) double
+        +getNomTarif() String
+    }
+    class TarifVIP {
+        +calculerPrix(prixBase : double) double
+        +getNomTarif() String
+    }
+    class TarifEnfant {
+        +calculerPrix(prixBase : double) double
+        +getNomTarif() String
+    }
+    class Client {
+        -id : String
+        -nom : String
+        -email : String
+        -telephone : String
+        +Client(id : String, nom : String, email : String, telephone : String)
+        +getId() String
+        +getNom() String
+        +getEmail() String
+        +getTelephone() String
+        +toString() String
+    }
+
+    Reservation --> StrategieTarif
+    Reservation --> Client
+    StrategieTarif <|.. TarifNormal
+    StrategieTarif <|.. TarifEtudiant
+    StrategieTarif <|.. TarifVIP
+    StrategieTarif <|.. TarifEnfant
+```
+
+**Justification SOLID & GRASP :**
+- **OCP (Principe Ouvert/Fermé) :** `Reservation` et `ControleurReservation` sont *fermés à la modification* et *ouverts à l'extension* : ajouter un tarif (ex. `TarifSenior`) nécessite uniquement une nouvelle classe implémentant `StrategieTarif`, sans toucher au code existant (aucun `if/else` de tarification).
+- **DIP (Inversion des dépendances) :** `Reservation` (module de niveau supérieur) dépend uniquement de l'abstraction `StrategieTarif`, jamais des classes concrètes (`TarifVIP`, `TarifEtudiant`, etc.).
+- **SRP & LSP :** Chaque stratégie encapsule une unique règle de calcul (responsabilité unique) et respecte le contrat de `StrategieTarif` (substituable sans effet de bord).
+- **GRASP :** **Polymorphisme** (résolution dynamique de `calculerPrix`), **Faible couplage** et **Forte cohésion** entre le calcul tarifaire, l'entité `Client` et la réservation.
 
 ### 3.3 Patron Observateur (`modele.observateur`)
 <!-- TODO (Membre 3) -->
