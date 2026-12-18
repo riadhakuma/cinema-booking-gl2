@@ -5,13 +5,18 @@ package modele.strategie;
  * Responsable : Membre 2 (voir SPEC.md).
  */
 public class TarifNormal implements StrategieTarif {
+
+    private static final double COEFFICIENT = 1.00;
+    private static final String NOM_TARIF = "Normal";
+
     @Override
     public double calculerPrix(double prixBase) {
-        throw new UnsupportedOperationException("TODO (Membre 2)");
+        return StrategieTarif.appliquerCoefficient(prixBase, COEFFICIENT);
     }
 
     @Override
     public String getNomTarif() {
-        throw new UnsupportedOperationException("TODO (Membre 2)");
+        return NOM_TARIF;
     }
 }
+
