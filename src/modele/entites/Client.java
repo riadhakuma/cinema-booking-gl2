@@ -53,5 +53,15 @@ public class Client {
     public String getTelephone() {
         return telephone;
     }
+
+    /**
+     * Retourne une représentation textuelle lisible du client.
+     *
+     * @return description formatée du client
+     */
+    @Override
+    public String toString() {
+        return nom + " (" + id + ") - " + email + (telephone.isEmpty() ? "" : " | " + telephone);
+    }
 }
 
