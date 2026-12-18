@@ -5,5 +5,33 @@ package modele.entites;
  * Responsable : Membre 2 (voir SPEC.md).
  */
 public class Client {
-    // TODO (Membre 2): Attributs (id, nom, email, telephone), constructeur, getters, toString().
+
+    private final String id;
+    private final String nom;
+    private final String email;
+    private final String telephone;
+
+    /**
+     * Crée un client avec validation des champs obligatoires.
+     *
+     * @param id        identifiant unique du client
+     * @param nom       nom complet du client (non vide)
+     * @param email     adresse email du client (non vide)
+     * @param telephone numéro de téléphone (optionnel)
+     * @throws IllegalArgumentException si id, nom ou email est vide ou null
+     */
+    public Client(String id, String nom, String email, String telephone) {
+        this.id = exigerNonVide(id, "L'identifiant du client");
+        this.nom = exigerNonVide(nom, "Le nom du client");
+        this.email = exigerNonVide(email, "L'email du client");
+        this.telephone = (telephone == null) ? "" : telephone.trim();
+    }
+
+    private static String exigerNonVide(String valeur, String champ) {
+        if (valeur == null || valeur.isBlank()) {
+            throw new IllegalArgumentException(champ + " ne peut pas être vide.");
+        }
+        return valeur.trim();
+    }
 }
+
