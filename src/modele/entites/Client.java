@@ -33,5 +33,25 @@ public class Client {
         }
         return valeur.trim();
     }
+
+    /** @return identifiant du client */
+    public String getId() {
+        return id;
+    }
+
+    /** @return nom du client */
+    public String getNom() {
+        return nom;
+    }
+
+    /** @return adresse email du client */
+    public String getEmail() {
+        return email;
+    }
+
+    /** @return numéro de téléphone du client */
+    public String getTelephone() {
+        return telephone;
+    }
 }
 
