@@ -1,34 +1,77 @@
 package modele.composite;
 
-/**
- * Composite du patron Composite représentant une zone, une rangée ou une salle complète.
- * Responsable : Membre 1 (voir SPEC.md).
- */
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class ZoneSalle implements ElementSalle {
-    // TODO (Membre 1): Attributs (nom, List<ElementSalle> elements), constructeur, ajouter(), retirer().
+    private final String nom;
+    private final List<ElementSalle> elements = new ArrayList<>();
+
+    public ZoneSalle(String nom) {
+        if (nom == null || nom.trim().isEmpty()) {
+            throw new IllegalArgumentException("Le nom de la zone ne peut pas etre vide.");
+        }
+        this.nom = nom.trim();
+    }
+
+    public void ajouter(ElementSalle element) {
+        if (element == null) {
+            throw new IllegalArgumentException("Impossible d'ajouter un élément null.");
+        }
+        elements.add(element);
+    }
+
+    public void retirer(ElementSalle element) {
+        elements.remove(element);
+    }
+
+    public List<ElementSalle> getElements() {
+        return Collections.unmodifiableList(elements);
+    }
 
     @Override
     public String getNom() {
-        throw new UnsupportedOperationException("TODO (Membre 1)");
+        return nom;
     }
 
     @Override
     public void afficher(String indentation) {
-        throw new UnsupportedOperationException("TODO (Membre 1)");
+        System.out.println(indentation + "Zone: " + nom);
+        for (ElementSalle e : elements) {
+            e.afficher(indentation + "  ");
+        }
     }
 
     @Override
     public int compterDisponibles() {
-        throw new UnsupportedOperationException("TODO (Membre 1)");
+        int total = 0;
+        for (ElementSalle e : elements) {
+            total += e.compterDisponibles();
+        }
+        return total;
     }
 
     @Override
     public int compterTotal() {
-        throw new UnsupportedOperationException("TODO (Membre 1)");
+        int total = 0;
+        for (ElementSalle e : elements) {
+            total += e.compterTotal();
+        }
+        return total;
     }
 
     @Override
     public Siege rechercherSiege(String code) {
-        throw new UnsupportedOperationException("TODO (Membre 1)");
+        if (code == null || code.trim().isEmpty()) {
+            return null;
+        }
+        for (ElementSalle e : elements) {
+            Siege trouve = e.rechercherSiege(code);
+            if (trouve != null) {
+                return trouve;
+            }
+        }
+        return null;
     }
 }
