@@ -29,7 +29,7 @@
 **Problème :** Le prix d'un billet dépend du tarif choisi par le client (Normal, Étudiant, VIP, Enfant). Coder ces variantes avec des blocs `if/else` ou `switch` dans `Reservation` ou `ControleurReservation` créerait un couplage fort et obligerait à modifier le code existant à chaque nouveau tarif.
 
 **Solution (Patron Stratégie & entité `Client`) :**
-- **`StrategieTarif`** *(Stratégie)* : interface déclarant `calculerPrix(double prixBase)` et `getNomTarif()`, et assurant la validation `prixBase >= 0` (`IllegalArgumentException` si négatif ou non fini).
+- **`StrategieTarif`** *(Stratégie)* : interface déclarant `calculerPrix(double prixBase)` et `getNomTarif()`, et assurant la validation `prixBase >= 0` (`IllegalArgumentException` si négatif).
 - **Stratégies concrètes (`modele.strategie`) :**
   - `TarifNormal` : `prixBase * 1.00` — `"Normal"` (ex. `1000 DA → 1000 DA`)
   - `TarifEtudiant` : `prixBase * 0.75` — `"Étudiant (-25%)"` (ex. `1000 DA → 750 DA`)
