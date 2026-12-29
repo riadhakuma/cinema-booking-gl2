@@ -1,11 +1,6 @@
 package modele.strategie;
 
-/**
- * Stratégie concrète : Tarif Normal (100% du prix de base).
- * Responsable : Membre 2 (voir SPEC.md).
- */
 public class TarifNormal implements StrategieTarif {
-
     private static final double COEFFICIENT = 1.00;
     private static final String NOM_TARIF = "Normal";
 
@@ -19,4 +14,3 @@ public class TarifNormal implements StrategieTarif {
         return NOM_TARIF;
     }
 }
-
