@@ -3,30 +3,21 @@ package modele.singleton;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import modele.entites.Film;
-import modele.entites.Seance;
 import modele.entites.Client;
+import modele.entites.Film;
 import modele.entites.Reservation;
+import modele.entites.Seance;
 
-/**
- * Patron Singleton : instance unique gérant les films, salles, séances, clients et réservations.
- * Responsable : Membre 4 (voir SPEC.md).
- */
 public class GestionnaireCinema {
     private static GestionnaireCinema instance;
 
-    // Collections internes
-    private final List<Film> films;
-    private final List<Seance> seances;
-    private final List<Client> clients;
-    private final List<Reservation> reservations;
+    private final List<Film> films = new ArrayList<>();
+    private final List<Seance> seances = new ArrayList<>();
+    private final List<Client> clients = new ArrayList<>();
+    private final List<Reservation> reservations = new ArrayList<>();
     private int compteurReservation = 0;
 
     private GestionnaireCinema() {
-        this.films = new ArrayList<>();
-        this.seances = new ArrayList<>();
-        this.clients = new ArrayList<>();
-        this.reservations = new ArrayList<>();
     }
 
     public static synchronized GestionnaireCinema getInstance() {
@@ -36,7 +27,6 @@ public class GestionnaireCinema {
         return instance;
     }
 
-    // --- GESTION FILMS ---
     public void ajouterFilm(Film film) {
         if (film == null) {
             throw new IllegalArgumentException("Le film ne peut pas être null.");
@@ -52,31 +42,67 @@ public class GestionnaireCinema {
     }
 
     public Film rechercherFilmParId(String id) {
-        return films.stream()
-                .filter(f -> f.getId().equalsIgnoreCase(id))
-                .findFirst()
-                .orElse(null);
+        if (id == null || id.trim().isEmpty()) {
+            return null;
+        }
+        String cible = id.trim();
+        for (Film f : films) {
+            if (f.getId().equalsIgnoreCase(cible)) {
+                return f;
+            }
+        }
+        return null;
     }
 
-    // --- GESTION SEANCES ---
     public void ajouterSeance(Seance seance) {
-        if (seance != null) seances.add(seance);
+        if (seance == null) {
+            throw new IllegalArgumentException("La séance ne peut pas être null.");
+        }
+        if (rechercherSeanceParId(seance.getId()) != null) {
+            throw new IllegalStateException("Une séance avec cet ID existe déjà : " + seance.getId());
+        }
+        seances.add(seance);
     }
 
     public List<Seance> getSeances() {
         return Collections.unmodifiableList(seances);
     }
 
-    public Seance rechercherSeanceParId(String id) {
-        return seances.stream()
-                .filter(s -> s.getId().equalsIgnoreCase(id))
-                .findFirst()
-                .orElse(null);
+    public List<Seance> getSeancesParFilm(String filmId) {
+        List<Seance> resultat = new ArrayList<>();
+        if (filmId == null || filmId.trim().isEmpty()) {
+            return Collections.unmodifiableList(resultat);
+        }
+        String cible = filmId.trim();
+        for (Seance s : seances) {
+            if (s.getFilm().getId().equalsIgnoreCase(cible)) {
+                resultat.add(s);
+            }
+        }
+        return Collections.unmodifiableList(resultat);
     }
 
-    // --- GESTION CLIENTS ---
+    public Seance rechercherSeanceParId(String id) {
+        if (id == null || id.trim().isEmpty()) {
+            return null;
+        }
+        String cible = id.trim();
+        for (Seance s : seances) {
+            if (s.getId().equalsIgnoreCase(cible)) {
+                return s;
+            }
+        }
+        return null;
+    }
+
     public void ajouterClient(Client client) {
-        if (client != null) clients.add(client);
+        if (client == null) {
+            throw new IllegalArgumentException("Le client ne peut pas être null.");
+        }
+        if (rechercherClientParId(client.getId()) != null) {
+            throw new IllegalStateException("Un client avec cet ID existe déjà : " + client.getId());
+        }
+        clients.add(client);
     }
 
     public List<Client> getClients() {
@@ -84,26 +110,57 @@ public class GestionnaireCinema {
     }
 
     public Client rechercherClientParId(String id) {
-        return clients.stream()
-                .filter(c -> c.getId().equalsIgnoreCase(id))
-                .findFirst()
-                .orElse(null);
+        if (id == null || id.trim().isEmpty()) {
+            return null;
+        }
+        String cible = id.trim();
+        for (Client c : clients) {
+            if (c.getId().equalsIgnoreCase(cible)) {
+                return c;
+            }
+        }
+        return null;
     }
 
-    // --- GESTION RESERVATIONS ---
     public void enregistrerReservation(Reservation reservation) {
-        if (reservation != null) reservations.add(reservation);
+        if (reservation == null) {
+            throw new IllegalArgumentException("La réservation ne peut pas être null.");
+        }
+        if (rechercherReservationParId(reservation.getId()) != null) {
+            throw new IllegalStateException("Une réservation avec cet ID existe déjà : " + reservation.getId());
+        }
+        reservations.add(reservation);
     }
 
     public List<Reservation> getReservations() {
         return Collections.unmodifiableList(reservations);
     }
 
+    public List<Reservation> getReservationsParClient(String clientId) {
+        List<Reservation> resultat = new ArrayList<>();
+        if (clientId == null || clientId.trim().isEmpty()) {
+            return Collections.unmodifiableList(resultat);
+        }
+        String cible = clientId.trim();
+        for (Reservation r : reservations) {
+            if (r.getClient().getId().equalsIgnoreCase(cible)) {
+                resultat.add(r);
+            }
+        }
+        return Collections.unmodifiableList(resultat);
+    }
+
     public Reservation rechercherReservationParId(String id) {
-        return reservations.stream()
-                .filter(r -> r.getId().equalsIgnoreCase(id))
-                .findFirst()
-                .orElse(null);
+        if (id == null || id.trim().isEmpty()) {
+            return null;
+        }
+        String cible = id.trim();
+        for (Reservation r : reservations) {
+            if (r.getId().equalsIgnoreCase(cible)) {
+                return r;
+            }
+        }
+        return null;
     }
 
     public synchronized String genererIdReservation() {

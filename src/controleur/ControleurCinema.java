@@ -1,22 +1,14 @@
 package controleur;
 
 import java.util.List;
-import java.util.stream.Collectors;
-import modele.singleton.GestionnaireCinema;
+import modele.entites.Client;
 import modele.entites.Film;
 import modele.entites.Seance;
-import modele.entites.Client;
+import modele.singleton.GestionnaireCinema;
 
-/**
- * Contrôleur principal (MVC & GRASP Contrôleur) gérant la consultation du catalogue
- * (films, séances, salles, clients).
- * Responsable : Membre 4 (voir SPEC.md).
- */
 public class ControleurCinema {
-    
     private final GestionnaireCinema gestionnaire = GestionnaireCinema.getInstance();
 
-    // --- Gestion des Films ---
     public void ajouterFilm(Film film) {
         gestionnaire.ajouterFilm(film);
     }
@@ -29,7 +21,6 @@ public class ControleurCinema {
         return gestionnaire.rechercherFilmParId(id);
     }
 
-    // --- Gestion des Séances ---
     public void ajouterSeance(Seance seance) {
         gestionnaire.ajouterSeance(seance);
     }
@@ -39,16 +30,13 @@ public class ControleurCinema {
     }
 
     public List<Seance> listerSeancesParFilm(String filmId) {
-        return gestionnaire.getSeances().stream()
-                .filter(s -> s.getFilm().getId().equalsIgnoreCase(filmId))
-                .collect(Collectors.toList());
+        return gestionnaire.getSeancesParFilm(filmId);
     }
 
     public Seance obtenirSeance(String id) {
         return gestionnaire.rechercherSeanceParId(id);
     }
 
-    // --- Gestion des Clients ---
     public void ajouterClient(Client client) {
         gestionnaire.ajouterClient(client);
     }

@@ -4,13 +4,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import modele.composite.Siege;
 import modele.strategie.StrategieTarif;
 
-/**
- * Entite metier representant une reservation effectuee par un Client pour une Seance.
- */
 public class Reservation {
     public enum Statut {
         CONFIRMEE,
@@ -25,26 +21,28 @@ public class Reservation {
     private final LocalDateTime dateReservation;
     private Statut statut;
 
-    /**
-     * Construit une reservation confirmee.
-     */
     public Reservation(String id, Client client, Seance seance, List<Siege> sieges, StrategieTarif strategieTarif) {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("L'identifiant de la reservation ne peut pas etre vide.");
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'identifiant de la réservation ne peut pas être vide.");
         }
         if (client == null) {
-            throw new IllegalArgumentException("Le client ne peut pas etre null.");
+            throw new IllegalArgumentException("Le client ne peut pas être null.");
         }
         if (seance == null) {
-            throw new IllegalArgumentException("La seance ne peut pas etre null.");
+            throw new IllegalArgumentException("La séance ne peut pas être null.");
         }
         if (sieges == null || sieges.isEmpty()) {
-            throw new IllegalArgumentException("La reservation doit contenir au moins un siege.");
+            throw new IllegalArgumentException("La réservation doit contenir au moins un siège.");
+        }
+        for (Siege siege : sieges) {
+            if (siege == null) {
+                throw new IllegalArgumentException("Un siège de la réservation ne peut pas être null.");
+            }
         }
         if (strategieTarif == null) {
-            throw new IllegalArgumentException("La strategie tarifaire ne peut pas etre null.");
+            throw new IllegalArgumentException("La stratégie tarifaire ne peut pas être null.");
         }
-        this.id = id;
+        this.id = id.trim();
         this.client = client;
         this.seance = seance;
         this.sieges = new ArrayList<>(sieges);
@@ -81,42 +79,29 @@ public class Reservation {
         return statut;
     }
 
-    /**
-     * Modifie dynamiquement la strategie tarifaire de la reservation.
-     */
     public void setStrategieTarif(StrategieTarif strategie) {
         if (strategie == null) {
-            throw new IllegalArgumentException("La strategie tarifaire ne peut pas etre null.");
+            throw new IllegalArgumentException("La stratégie tarifaire ne peut pas être null.");
         }
         this.strategieTarif = strategie;
     }
 
-    /**
-     * Calcule le montant total via StrategieTarif.
-     */
     public double calculerMontant() {
         return sieges.size() * strategieTarif.calculerPrix(seance.getPrixBase());
     }
 
-    /**
-     * Genere un billet par siege reserve.
-     */
     public List<Billet> genererBillets() {
         double prixUnitaire = strategieTarif.calculerPrix(seance.getPrixBase());
         List<Billet> billets = new ArrayList<>();
         for (Siege siege : sieges) {
-            String codeBillet = id + "-" + siege.getCode();
-            billets.add(new Billet(codeBillet, this, siege, prixUnitaire));
+            billets.add(new Billet(id + "-" + siege.getCode(), this, siege, prixUnitaire));
         }
         return billets;
     }
 
-    /**
-     * Annule la reservation et libere ses sieges.
-     */
     public void annuler() {
         if (statut == Statut.ANNULEE) {
-            throw new IllegalStateException("La reservation " + id + " est deja annulee.");
+            throw new IllegalStateException("La réservation " + id + " est déjà annulée.");
         }
         this.statut = Statut.ANNULEE;
         seance.libererSieges(sieges);
@@ -128,7 +113,7 @@ public class Reservation {
         for (Siege s : sieges) {
             codes.add(s.getCode());
         }
-        return String.format("[%s] Client: %s | Seance: %s (%s) | Sieges: %s | Tarif: %s | Total: %.2f DA | Statut: %s",
+        return String.format("[%s] Client: %s | Séance: %s (%s) | Sièges: %s | Tarif: %s | Total: %.2f DA | Statut: %s",
                 id,
                 client.getNom(),
                 seance.getId(),
