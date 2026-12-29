@@ -199,7 +199,51 @@ classDiagram
 - **SRP & Forte cohésion :** `Seance` gère l'état de la projection et les notifications, `Reservation` orchestre le cycle de vie d'une réservation, et `Billet` s'occupe de la représentation du ticket.
 
 ### 3.4 Patron Singleton (`modele.singleton`) & Contrôleurs GRASP/MVC
-<!-- TODO (Membre 4) -->
+
+**Problème :** L'application nécessite un point d'accès unique et centralisé pour gérer les données (Films, Clients, Séances, Réservations) afin de garantir la cohérence et l'unicité des informations. Par ailleurs, pour respecter le modèle MVC, la logique de coordination doit être isolée des vues.
+
+**Solution :**
+- **`GestionnaireCinema` (Singleton) :** 
+    - Garantit une instance unique via un constructeur `private` et une méthode `getInstance()`.
+    - Centralise le stockage et assure l'intégrité : vérification de non-nullité et d'unicité des identifiants (ID) avant ajout.
+    - Expose les données de manière sécurisée via `Collections.unmodifiableList`.
+- **Contrôleurs (`ControleurCinema`, `ControleurReservation`) :**
+    - Agissent comme **Contrôleurs GRASP** en recevant les événements du système depuis la vue.
+    - **`ControleurCinema`** s'occupe de la navigation et de la consultation du catalogue.
+    - **`ControleurReservation`** pilote le cycle de vie d'une réservation : validation des entités, calcul via le patron Stratégie, et stockage via le Singleton. Ils ne contiennent aucun code lié à l'interface utilisateur (pas de `Scanner` ni de `System.out`).
+
+```mermaid
+classDiagram
+    class GestionnaireCinema {
+        -instance : GestionnaireCinema$
+        -films : List~Film~
+        -clients : List~Client~
+        -seances : List~Seance~
+        -reservations : List~Reservation~
+        -GestionnaireCinema()
+        +getInstance() GestionnaireCinema$
+        +ajouterFilm(f : Film) void
+        +rechercherFilmParId(id : String) Film
+        +getFilms() List~Film~
+    }
+    class ControleurCinema {
+        -gestionnaire : GestionnaireCinema
+        +listerFilms() List~Film~
+        +listerSeancesParFilm(filmId : String) List~Seance~
+    }
+    class ControleurReservation {
+        -gestionnaire : GestionnaireCinema
+        +creerReservation(clientId, seanceId, sieges, strategie) Reservation
+        +annulerReservation(id : String) void
+    }
+    ControleurCinema --> GestionnaireCinema
+    ControleurReservation --> GestionnaireCinema
+```
+
+**Justification SOLID & GRASP :**
+- **Singleton :** Garantit qu'il n'y a qu'un seul "vrai" état du système en mémoire.
+- **Contrôleur (GRASP) :** Sépare la logique de présentation de la logique métier, facilitant la maintenance et l'évolution (ex. passage d'une vue console à une vue graphique).
+- **Forte Cohésion :** Le `GestionnaireCinema` ne s'occupe que du stockage, tandis que les contrôleurs ne s'occupent que de la coordination.
 
 ### 3.5 Diagramme de classes global & Diagramme de séquence
 <!-- TODO (Membres 4 & 5) : Insérer docs/uml/diagramme_classes.png et docs/uml/diagramme_sequence_reservation.png -->
