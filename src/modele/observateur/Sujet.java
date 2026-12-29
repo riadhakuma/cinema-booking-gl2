@@ -1,32 +1,46 @@
 package modele.observateur;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
  * Classe abstraite Sujet du patron Observateur.
- * Gère l'abonnement et la notification des observateurs.
- * Responsable : Membre 3 (voir SPEC.md).
  */
 public abstract class Sujet {
     private final List<Observateur> observateurs = new ArrayList<>();
 
+    /**
+     * Ajoute un observateur s'il n'est pas null et pas deja inscrit.
+     */
     public void ajouterObservateur(Observateur observateur) {
-        // TODO (Membre 3): Ajouter l'observateur s'il n'est pas null ni déjà présent.
-        throw new UnsupportedOperationException("TODO (Membre 3)");
+        if (observateur != null && !observateurs.contains(observateur)) {
+            observateurs.add(observateur);
+        }
     }
 
+    /**
+     * Retire un observateur de la liste des abonnes.
+     */
     public void retirerObservateur(Observateur observateur) {
-        // TODO (Membre 3): Retirer l'observateur de la liste.
-        throw new UnsupportedOperationException("TODO (Membre 3)");
+        if (observateur != null) {
+            observateurs.remove(observateur);
+        }
     }
 
+    /**
+     * Notifie tous les observateurs inscrits avec un message.
+     */
     protected void notifierObservateurs(String message) {
-        // TODO (Membre 3): Parcourir la liste et appeler observateur.mettreAJour(this, message).
-        throw new UnsupportedOperationException("TODO (Membre 3)");
+        for (Observateur observateur : new ArrayList<>(observateurs)) {
+            observateur.mettreAJour(this, message);
+        }
     }
 
+    /**
+     * Retourne une vue non modifiable des observateurs inscrits.
+     */
     protected List<Observateur> getObservateurs() {
-        return observateurs;
+        return Collections.unmodifiableList(observateurs);
     }
 }

@@ -132,7 +132,71 @@ classDiagram
 - **GRASP :** **Polymorphisme** (résolution dynamique de `calculerPrix`), **Faible couplage** et **Forte cohésion** entre le calcul tarifaire, l'entité `Client` et la réservation.
 
 ### 3.3 Patron Observateur (`modele.observateur`)
-<!-- TODO (Membre 3) -->
+
+**Problème :** À chaque réservation ou annulation de places sur une séance, les vues concernées (`VueSalle` pour rafraîchir le plan et `AfficheurNotification` pour notifier l'utilisateur) doivent réagir automatiquement, sans que la classe métier `Seance` ne dépende directement des classes d'affichage.
+
+**Solution (Patron Observateur & entités cœur `Seance`, `Reservation`, `Billet`) :**
+- **`Observateur`** *(Observateur)* : interface déclarant `mettreAJour(Sujet sujet, String message)`.
+- **`Sujet`** *(Sujet abstrait)* : maintient la liste des observateurs abonnés (`ajouterObservateur` sans doublon ni `null`, `retirerObservateur`, `notifierObservateurs`).
+- **`Seance`** *(Sujet concret, `extends Sujet`)* : gère une arborescence `ZoneSalle` propre à la séance (RG3). Elle assure la réservation atomique (`reserverSieges`, RG1 & RG2) et la libération (`libererSieges`), puis notifie automatiquement les observateurs.
+- **`Reservation`** *(Entité métier)* : associe un `Client`, une `Seance`, une liste de `Siege` et une `StrategieTarif`. Elle calcule le montant par polymorphisme (`calculerMontant`, RG4), génère les billets (`genererBillets`) et gère l'annulation protégée (`annuler`, RG6).
+- **`Billet`** *(Entité métier)* : encapsule `codeBillet`, `reservation`, `siege` et `prixFinal`, et fournit `formaterBillet()` pour un affichage console propre.
+
+```mermaid
+classDiagram
+    class Observateur {
+        <<interface>>
+        +mettreAJour(sujet : Sujet, message : String) void
+    }
+    class Sujet {
+        <<abstract>>
+        -observateurs : List~Observateur~
+        +ajouterObservateur(o : Observateur) void
+        +retirerObservateur(o : Observateur) void
+        #notifierObservateurs(message : String) void
+    }
+    class Seance {
+        -id : String
+        -film : Film
+        -horaire : LocalDateTime
+        -salle : ZoneSalle
+        -prixBase : double
+        +getPlacesDisponibles() int
+        +getCapaciteTotale() int
+        +trouverSiege(code : String) Siege
+        +reserverSieges(codes : List~String~) List~Siege~
+        +libererSieges(sieges : List~Siege~) void
+    }
+    class Reservation {
+        -id : String
+        -client : Client
+        -seance : Seance
+        -sieges : List~Siege~
+        -strategieTarif : StrategieTarif
+        -statut : Statut
+        +calculerMontant() double
+        +genererBillets() List~Billet~
+        +annuler() void
+    }
+    class Billet {
+        -codeBillet : String
+        -reservation : Reservation
+        -siege : Siege
+        -prixFinal : double
+        +formaterBillet() String
+    }
+
+    Sujet o--> Observateur
+    Sujet <|-- Seance
+    Reservation --> Seance
+    Reservation "1" --> "*" Billet
+    Billet --> Reservation
+```
+
+**Justification SOLID & GRASP :**
+- **Faible couplage & DIP :** `Seance` ne connaît que l'interface `Observateur`, jamais les vues concrètes (`VueSalle`, `AfficheurNotification`).
+- **OCP (Principe Ouvert/Fermé) :** Ajouter un nouvel observateur (ex. journalisation ou envoi d'e-mail) se fait sans modifier `Seance` ni `Sujet`.
+- **SRP & Forte cohésion :** `Seance` gère l'état de la projection et les notifications, `Reservation` orchestre le cycle de vie d'une réservation, et `Billet` s'occupe de la représentation du ticket.
 
 ### 3.4 Patron Singleton (`modele.singleton`) & Contrôleurs GRASP/MVC
 <!-- TODO (Membre 4) -->
