@@ -1,17 +1,16 @@
 package vue;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import modele.observateur.Observateur;
 import modele.observateur.Sujet;
 
-/**
- * Observateur de notifications (implémente Observateur).
- * Affiche un message de confirmation lors d'une réservation ou d'une annulation.
- * Responsable : Membre 5 (voir SPEC.md).
- */
 public class AfficheurNotification implements Observateur {
+    private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
     @Override
     public void mettreAJour(Sujet sujet, String message) {
-        // TODO (Membre 5): Formater et afficher la notification reçue de la séance.
-        throw new UnsupportedOperationException("TODO (Membre 5)");
+        System.out.println();
+        System.out.println("[NOTIFICATION] " + LocalDateTime.now().format(FORMAT) + " - " + message);
     }
 }
