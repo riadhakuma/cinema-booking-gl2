@@ -4,7 +4,6 @@ import modele.entites.Seance;
 import modele.observateur.Observateur;
 import modele.observateur.Sujet;
 
-/** Vue du plan de salle, rafraichie a chaque notification d'une seance. */
 public class VueSalle implements Observateur {
     @Override
     public void mettreAJour(Sujet sujet, String message) {
@@ -14,7 +13,6 @@ public class VueSalle implements Observateur {
         }
     }
 
-    /** Affiche le plan de la salle et les places restantes. */
     public void afficherPlan(Seance seance) {
         System.out.println(seance.getFilm().getTitre() + " - séance " + seance.getId());
         seance.getSalle().afficher("  ");
@@ -22,4 +20,3 @@ public class VueSalle implements Observateur {
                 + " / " + seance.getCapaciteTotale());
     }
 }
-

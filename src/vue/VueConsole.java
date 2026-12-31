@@ -64,15 +64,31 @@ public class VueConsole {
 
     private boolean traiter(String choix) {
         switch (choix) {
-            case "1": listerFilms(); break;
-            case "2": listerSeances(); break;
-            case "3": vueSalle.afficherPlan(choisirSeance()); break;
-            case "4": reserver(); break;
-            case "5": annuler(); break;
-            case "6": afficherHistorique(); break;
-            case "7": changerClient(); break;
-            case "0": return false;
-            default: System.out.println("Choix invalide.");
+            case "1":
+                listerFilms();
+                break;
+            case "2":
+                listerSeances();
+                break;
+            case "3":
+                vueSalle.afficherPlan(choisirSeance());
+                break;
+            case "4":
+                reserver();
+                break;
+            case "5":
+                annuler();
+                break;
+            case "6":
+                afficherHistorique();
+                break;
+            case "7":
+                changerClient();
+                break;
+            case "0":
+                return false;
+            default:
+                System.out.println("Choix invalide.");
         }
         return true;
     }
@@ -120,6 +136,9 @@ public class VueConsole {
             if (!code.isEmpty()) {
                 codes.add(code.toUpperCase());
             }
+        }
+        if (codes.isEmpty()) {
+            throw new IllegalArgumentException("Veuillez saisir au moins un code de siège.");
         }
         Reservation r = reservations.creerReservation(
                 clientActif.getId(), seance.getId(), codes, choisirTarif());

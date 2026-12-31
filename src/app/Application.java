@@ -13,7 +13,6 @@ import vue.AfficheurNotification;
 import vue.VueConsole;
 import vue.VueSalle;
 
-/** Point d'entree : donnees de demonstration et cablage MVC. */
 public class Application {
     public static void main(String[] args) {
         ControleurCinema cinema = new ControleurCinema();
@@ -45,7 +44,6 @@ public class Application {
         new VueConsole(cinema, new ControleurReservation(), vueSalle).demarrer();
     }
 
-    /** Construit un nouvel arbre de salle a chaque appel (RG3). */
     private static ZoneSalle creerSalle(String nom) {
         ZoneSalle salle = new ZoneSalle(nom);
         ZoneSalle standard = new ZoneSalle("Zone Standard");
