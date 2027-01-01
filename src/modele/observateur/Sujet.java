@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Classe de base du patron Observateur gérant la liste des abonnés. */
 public abstract class Sujet {
     private final List<Observateur> observateurs = new ArrayList<>();
 
@@ -20,6 +21,7 @@ public abstract class Sujet {
     }
 
     protected void notifierObservateurs(String message) {
+        // Copie défensive pour éviter une ConcurrentModificationException si un observateur se désabonne.
         for (Observateur observateur : new ArrayList<>(observateurs)) {
             observateur.mettreAJour(this, message);
         }

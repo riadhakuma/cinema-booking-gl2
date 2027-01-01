@@ -1,5 +1,6 @@
 package modele.entites;
 
+/** Représente un client effectuant des réservations. */
 public class Client {
     private final String id;
     private final String nom;

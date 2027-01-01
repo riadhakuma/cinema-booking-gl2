@@ -1,10 +1,6 @@
 package modele.observateur;
 
-/**
- * Interface Observateur du patron Observateur.
- * Les vues (VueSalle, AfficheurNotification) l'implémentent pour réagir aux changements d'une séance.
- * Responsable : Membre 3 (voir SPEC.md).
- */
+/** Interface des observateurs abonnés aux changements d'état d'un sujet. */
 public interface Observateur {
     void mettreAJour(Sujet sujet, String message);
 }

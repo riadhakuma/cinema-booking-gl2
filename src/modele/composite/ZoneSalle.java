@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Composite représentant une salle, une zone ou une rangée (variante sécurité). */
 public class ZoneSalle implements ElementSalle {
     private final String nom;
     private final List<ElementSalle> elements = new ArrayList<>();
@@ -26,6 +27,7 @@ public class ZoneSalle implements ElementSalle {
         elements.remove(element);
     }
 
+    /** Retourne une vue non modifiable pour protéger la structure interne. */
     public List<ElementSalle> getElements() {
         return Collections.unmodifiableList(elements);
     }

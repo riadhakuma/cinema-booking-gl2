@@ -17,6 +17,7 @@ import modele.strategie.TarifEtudiant;
 import modele.strategie.TarifNormal;
 import modele.strategie.TarifVIP;
 
+/** Vue console principale : gère le menu interactif et délègue aux contrôleurs. */
 public class VueConsole {
     private final ControleurCinema cinema;
     private final ControleurReservation reservations;
@@ -30,6 +31,7 @@ public class VueConsole {
         this.vueSalle = vueSalle;
     }
 
+    /** Boucle principale du menu ; intercepte les erreurs de saisie sans quitter. */
     public void demarrer() {
         if (!cinema.listerClients().isEmpty()) {
             clientActif = cinema.listerClients().get(0);

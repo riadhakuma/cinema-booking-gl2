@@ -8,6 +8,7 @@ import modele.entites.Film;
 import modele.entites.Reservation;
 import modele.entites.Seance;
 
+/** Singleton centralisant le catalogue en mémoire (films, séances, clients, réservations). */
 public class GestionnaireCinema {
     private static GestionnaireCinema instance;
 
@@ -20,6 +21,7 @@ public class GestionnaireCinema {
     private GestionnaireCinema() {
     }
 
+    /** Retourne l'unique instance du gestionnaire (création paresseuse thread-safe). */
     public static synchronized GestionnaireCinema getInstance() {
         if (instance == null) {
             instance = new GestionnaireCinema();
@@ -168,6 +170,7 @@ public class GestionnaireCinema {
         return String.format("RES-%03d", compteurReservation);
     }
 
+    /** Remet toutes les collections et le compteur à zéro (utile pour les tests). */
     public void reinitialiser() {
         films.clear();
         seances.clear();

@@ -13,10 +13,37 @@
 ---
 
 ## 1. Présentation de l'application
-<!-- TODO (Membre 5) : Contexte, objectifs, périmètre fonctionnel, choix techniques (Java, Eclipse, MVC) -->
+
+`cinema-booking-gl2` est une application console Java de **réservation de places de cinéma**, réalisée dans le cadre du module **Principes de conception de logiciels / GL2** (L3 ISIL B, USTHB, 2026–2027).
+
+**Objectifs :**
+- Appliquer une architecture **MVC** stricte séparant modèle métier, contrôleurs et vues console.
+- Intégrer de manière cohérente les **4 patrons de conception GoF** demandés : **Singleton**, **Stratégie**, **Composite** et **Observateur**.
+- Respecter les principes **SOLID** (SRP, OCP, LSP, ISP, DIP) et **GRASP** (Contrôleur, Polymorphisme, Faible couplage, Forte cohésion).
+
+**Choix techniques :** Java SE (bibliothèque standard uniquement, aucune dépendance externe), stockage en mémoire initialisé dans `Application.java`, interface **100% console** (conforme aux consignes de Mr. Essid).
 
 ## 2. Spécification des besoins fonctionnels
-<!-- TODO (Équipe — synthétisé depuis SPEC.md) : Acteurs, cas d'utilisation, règles de gestion -->
+
+**Acteur principal :** Client / Utilisateur (menu console interactif).
+
+| ID | Cas d'utilisation | Description |
+| :--- | :--- | :--- |
+| **UC1** | Consulter les films | Lister les films à l'affiche (ID, titre, genre, durée, synopsis). |
+| **UC2** | Consulter les séances | Lister toutes les séances ou filtrer par film (horaire, salle, prix, places libres). |
+| **UC3** | Afficher le plan d'une salle | Afficher l'arborescence Salle → Zones → Rangées → Sièges (`[L]` libre / `[X]` réservé). |
+| **UC4** | Réserver des places | Sélectionner une séance, un ou plusieurs sièges et un tarif (`Normal`, `Étudiant`, `VIP`, `Enfant`). |
+| **UC5** | Générer les billets | Produire un billet formaté par siège réservé (code unique, film, horaire, salle, siège, client, tarif, prix). |
+| **UC6** | Notifications & MAJ auto | À chaque réservation/annulation, notifier `AfficheurNotification` et rafraîchir `VueSalle`. |
+| **UC7** | Annuler une réservation | Libérer tous les sièges d'une réservation, passer son statut à `ANNULEE` et notifier les observateurs. |
+| **UC8** | Consulter l'historique | Afficher les réservations du client actif ou toutes les réservations. |
+
+**Règles de gestion clés :**
+- **RG1 / RG2 (Unicité & atomicité) :** un siège déjà réservé ne peut pas être réservé ; si un seul siège d'une demande multi-sièges est invalide ou occupé, aucun siège n'est bloqué.
+- **RG3 (Isolation des séances) :** chaque séance possède sa propre arborescence `ZoneSalle` (pas de partage d'état).
+- **RG4 / RG5 (Tarification polymorphe) :** calcul via `StrategieTarif` sans `if/else` (`Normal` 100%, `Étudiant` -25%, `VIP` +40%, `Enfant` -40%).
+- **RG6 (Annulation protégée) :** impossible d'annuler une réservation déjà annulée.
+- **RG7 (Instance unique) :** tous les accès au catalogue passent par `GestionnaireCinema.getInstance()`.
 
 ## 3. Architecture MVC, Principes SOLID/GRASP et 4 Patrons de Conception
 <!-- Insérer les diagrammes Astah UML exportés depuis docs/uml/ -->
@@ -245,8 +272,28 @@ classDiagram
 - **Contrôleur (GRASP) :** Sépare la logique de présentation de la logique métier, facilitant la maintenance et l'évolution (ex. passage d'une vue console à une vue graphique).
 - **Forte Cohésion :** Le `GestionnaireCinema` ne s'occupe que du stockage, tandis que les contrôleurs ne s'occupent que de la coordination.
 
-### 3.5 Diagramme de classes global & Diagramme de séquence
-<!-- TODO (Membres 4 & 5) : Insérer docs/uml/diagramme_classes.png et docs/uml/diagramme_sequence_reservation.png -->
+### 3.5 Diagramme de classes global, Séquence & Cas d'utilisation
+
+![Diagramme de classes global](../uml/diagramme_classes.png)
+
+![Diagramme de séquence — Réservation](../uml/diagramme_sequence_reservation.png)
+
+![Diagramme de cas d'utilisation](../uml/diagramme_cas_utilisation.png)
 
 ## 4. Code source documenté & Scénarios de test
-<!-- TODO (Équipe) : Extraits clés commentés + captures d'exécution console -->
+
+Toutes les 22 classes/interfaces Java du dossier `src/` disposent d'une documentation Javadoc concise sur les classes, contrats et méthodes clés (ainsi que de commentaires ciblés pour les règles de gestion non triviales comme l'atomicité RG1/RG2, la copie défensive dans `Sujet` et l'isolation RG3 dans `Application`).
+
+**Choix de conception notables par rapport aux TPs :**
+- **Composite (TP05) :** variante *sécurité* (`ajouter()`/`retirer()` uniquement dans `ZoneSalle`) afin de respecter LSP.
+- **Singleton (TP03) :** méthode `getInstance()` `synchronized` (convention Java standard, thread-safe).
+- **Stratégie (TP04) :** helper statique `appliquerCoefficient()` sur `StrategieTarif` pour centraliser la validation `prixBase >= 0`.
+- **MVC (TP07) :** contrôleurs concrets (`ControleurCinema`, `ControleurReservation`) sans surcouche d'interfaces `IControleur*` afin de garder un code simple et lisible pour un projet de cette taille.
+
+**Résultats des scénarios d'acceptation vérifiés (console) :**
+1. **Nominal (UC1–UC6) :** réservation `A1, A2` sur `S1` (600 DA) au tarif `Étudiant (-25%)` → total `900,00 DA`, 2 billets générés, notification horodatée et plan mis à jour (`9/11` libres).
+2. **Conflit de siège (RG1) :** tentative sur `A1` déjà réservé → erreur propre sans crash ni corruption.
+3. **Atomicité multi-sièges (RG2) :** tentative sur `A3, A1` → refus global, `A3` reste libre.
+4. **Isolation des séances (RG3) :** `A1` réservé sur `S1` reste libre sur `S2` (pourtant aussi en `Salle 1`).
+5. **Annulation (UC7, RG6) :** annulation de `RES-001` → libère `A1, A2` (`11/11` libres) + notification ; seconde annulation refusée proprement.
+6. **Stratégies tarifaires (RG5) :** `VIP (+40%)` sur `S2` (500 DA) = `700,00 DA` ; `Enfant (-40%)` sur `S3` (700 DA) = `420,00 DA`.

@@ -1,5 +1,6 @@
 package modele.composite;
 
+/** Feuille du patron Composite : un siège individuel avec son état libre/réservé. */
 public class Siege implements ElementSalle {
     private final String code;
     private boolean reserve;

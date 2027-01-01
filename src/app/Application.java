@@ -13,6 +13,7 @@ import vue.AfficheurNotification;
 import vue.VueConsole;
 import vue.VueSalle;
 
+/** Point d'entrée : initialise les données de démo, câble le MVC et lance la console. */
 public class Application {
     public static void main(String[] args) {
         ControleurCinema cinema = new ControleurCinema();
@@ -44,6 +45,7 @@ public class Application {
         new VueConsole(cinema, new ControleurReservation(), vueSalle).demarrer();
     }
 
+    // Chaque séance reçoit sa propre instance d'arbre ZoneSalle pour isoler les réservations (RG3).
     private static ZoneSalle creerSalle(String nom) {
         ZoneSalle salle = new ZoneSalle(nom);
         ZoneSalle standard = new ZoneSalle("Zone Standard");

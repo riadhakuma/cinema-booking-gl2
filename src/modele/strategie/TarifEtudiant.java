@@ -1,5 +1,6 @@
 package modele.strategie;
 
+/** Tarif étudiant avec réduction de 25%. */
 public class TarifEtudiant implements StrategieTarif {
     private static final double COEFFICIENT = 0.75;
     private static final String NOM_TARIF = "Étudiant (-25%)";

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import modele.composite.Siege;
 
+/** Billet nominatif généré pour un siège d'une réservation. */
 public class Billet {
     private static final DateTimeFormatter FORMAT_HORAIRE = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
@@ -48,6 +49,7 @@ public class Billet {
         return prixFinal;
     }
 
+    /** Construit un encadré texte lisible pour l'affichage console. */
     public String formaterBillet() {
         Seance seance = reservation.getSeance();
         List<String> lignes = new ArrayList<>();

@@ -7,6 +7,7 @@ import java.util.List;
 import modele.composite.Siege;
 import modele.strategie.StrategieTarif;
 
+/** Associe un client, une séance, des sièges et une stratégie tarifaire. */
 public class Reservation {
     public enum Statut {
         CONFIRMEE,
@@ -86,6 +87,7 @@ public class Reservation {
         this.strategieTarif = strategie;
     }
 
+    /** Calcule le montant total via la stratégie active (aucun if/else sur le tarif). */
     public double calculerMontant() {
         return sieges.size() * strategieTarif.calculerPrix(seance.getPrixBase());
     }
@@ -99,6 +101,7 @@ public class Reservation {
         return billets;
     }
 
+    /** Passe la réservation à ANNULEE et libère ses sièges (interdit si déjà annulée). */
     public void annuler() {
         if (statut == Statut.ANNULEE) {
             throw new IllegalStateException("La réservation " + id + " est déjà annulée.");

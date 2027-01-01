@@ -1,5 +1,6 @@
 package modele.entites;
 
+/** Représente un film programmé au cinéma. */
 public class Film {
     private final String id;
     private final String titre;

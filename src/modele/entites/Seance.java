@@ -9,6 +9,7 @@ import modele.composite.Siege;
 import modele.composite.ZoneSalle;
 import modele.observateur.Sujet;
 
+/** Projection d'un film dans une salle dédiée ; notifie ses observateurs à chaque changement. */
 public class Seance extends Sujet {
     private static final DateTimeFormatter FORMAT_HORAIRE = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
@@ -76,6 +77,7 @@ public class Seance extends Sujet {
         return salle.rechercherSiege(code);
     }
 
+    /** Réservation atomique : tous les sièges sont vérifiés avant d'en bloquer un seul. */
     public List<Siege> reserverSieges(List<String> codesSieges) {
         if (codesSieges == null || codesSieges.isEmpty()) {
             throw new IllegalArgumentException("La liste des codes de sièges ne peut pas être vide.");
@@ -107,6 +109,7 @@ public class Seance extends Sujet {
         return Collections.unmodifiableList(siegesAReserver);
     }
 
+    /** Libère les sièges donnés puis notifie les vues abonnées. */
     public void libererSieges(List<Siege> sieges) {
         if (sieges == null || sieges.isEmpty()) {
             return;

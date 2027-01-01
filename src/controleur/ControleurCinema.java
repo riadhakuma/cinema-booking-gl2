@@ -6,6 +6,7 @@ import modele.entites.Film;
 import modele.entites.Seance;
 import modele.singleton.GestionnaireCinema;
 
+/** Contrôleur MVC dédié à la gestion et la consultation du catalogue. */
 public class ControleurCinema {
     private final GestionnaireCinema gestionnaire = GestionnaireCinema.getInstance();
 

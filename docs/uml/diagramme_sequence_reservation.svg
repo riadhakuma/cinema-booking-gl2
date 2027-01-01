@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="920" viewBox="0 0 1480 920">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#334155" stroke-width="1.3"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#0f766e" stroke-width="1.3"/>
+  </marker>
+  <marker id="arr-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#9d174d" stroke-width="1.3"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#a16207" stroke-width="1.3"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#1d4ed8" stroke-width="1.3"/>
+  </marker>
+  <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  </marker>
+  <marker id="tri-orange" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#9a3412" stroke-width="1.3"/>
+  </marker>
+  <marker id="tri-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+  </marker>
+  <marker id="tri-pink" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#9d174d" stroke-width="1.3"/>
+  </marker>
+  <marker id="dia-orange" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="12" markerHeight="8" orient="auto">
+    <path d="M 1 5 L 8 1 L 15 5 L 8 9 z" fill="#ffffff" stroke="#9a3412" stroke-width="1.2"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "DejaVu Sans", Arial, sans-serif; }
+</style>
+<rect width="1480" height="920" fill="#ffffff"/>
+<text x="740" y="34" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="bold" font-style="normal">Diagramme de séquence — Réservation de places (UC4, UC5, UC6)</text>
+<text x="740" y="56" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="normal" font-style="normal">cinema-booking-gl2  |  Atomicité RG1/RG2, Stratégie RG4 et Notification Observateur</text>
+<rect x="18" y="92" width="144" height="48" rx="6" fill="#475569" stroke="#0f172a" stroke-width="1.1"/>
+<text x="90" y="121" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Utilisateur</text>
+<line x1="90" y1="140" x2="90" y2="875" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5"/>
+<rect x="198" y="92" width="144" height="48" rx="6" fill="#047857" stroke="#0f172a" stroke-width="1.1"/>
+<text x="270" y="121" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">VueConsole</text>
+<line x1="270" y1="140" x2="270" y2="875" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5"/>
+<rect x="388" y="92" width="144" height="48" rx="6" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.1"/>
+<text x="460" y="112" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Controleur</text>
+<text x="460" y="128" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Reservation</text>
+<line x1="460" y1="140" x2="460" y2="875" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5"/>
+<rect x="588" y="92" width="144" height="48" rx="6" fill="#a16207" stroke="#0f172a" stroke-width="1.1"/>
+<text x="660" y="112" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Gestionnaire</text>
+<text x="660" y="128" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Cinema</text>
+<line x1="660" y1="140" x2="660" y2="875" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5"/>
+<rect x="783" y="92" width="144" height="48" rx="6" fill="#0f766e" stroke="#0f172a" stroke-width="1.1"/>
+<text x="855" y="121" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Seance (Sujet)</text>
+<line x1="855" y1="140" x2="855" y2="875" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5"/>
+<rect x="973" y="92" width="144" height="48" rx="6" fill="#c2410c" stroke="#0f172a" stroke-width="1.1"/>
+<text x="1045" y="121" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">ZoneSalle / Siege</text>
+<line x1="1045" y1="140" x2="1045" y2="875" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5"/>
+<rect x="1148" y="92" width="144" height="48" rx="6" fill="#334155" stroke="#0f172a" stroke-width="1.1"/>
+<text x="1220" y="121" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Reservation</text>
+<line x1="1220" y1="140" x2="1220" y2="875" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5"/>
+<rect x="1318" y="92" width="144" height="48" rx="6" fill="#047857" stroke="#0f172a" stroke-width="1.1"/>
+<text x="1390" y="121" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Observateurs</text>
+<line x1="1390" y1="140" x2="1390" y2="875" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5"/>
+<rect x="263" y="185" width="14" height="645" rx="0" fill="#d1fae5" stroke="#065f46" stroke-width="0.9"/>
+<rect x="453" y="225" width="14" height="560" rx="0" fill="#dbeafe" stroke="#1e40af" stroke-width="0.9"/>
+<rect x="848" y="355" width="14" height="240" rx="0" fill="#ccfbf1" stroke="#115e59" stroke-width="0.9"/>
+<line x1="90" y1="190" x2="263" y2="190" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="82.05999999999999" y="169.75" width="188.88000000000002" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="176.5" y="180.135" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="normal" font-style="normal">1. Choix 4 (séance, sièges, tarif)</text>
+<line x1="277" y1="235" x2="453" y2="235" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+<rect x="220.01999999999998" y="214.75" width="289.96000000000004" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="365.0" y="225.135" font-size="9.5" fill="#1d4ed8" text-anchor="middle" font-weight="normal" font-style="normal">2. creerReservation(clientId, seanceId, codes, tarif)</text>
+<line x1="467" y1="280" x2="660" y2="280" stroke="#a16207" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+<rect x="431.82" y="259.75" width="263.36" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="563.5" y="270.135" font-size="9.5" fill="#a16207" text-anchor="middle" font-weight="normal" font-style="normal">3. rechercherClientParId / rechercherSeanceParId</text>
+<line x1="660" y1="320" x2="467" y2="320" stroke="#a16207" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr-amber)"/>
+<rect x="522.26" y="299.75" width="82.48" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="563.5" y="310.135" font-size="9.5" fill="#a16207" text-anchor="middle" font-weight="normal" font-style="normal">Client, Seance</text>
+<line x1="467" y1="365" x2="848" y2="365" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arr-teal)"/>
+<rect x="573.7" y="344.75" width="167.60000000000002" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="657.5" y="355.135" font-size="9.5" fill="#0f766e" text-anchor="middle" font-weight="normal" font-style="normal">4. reserverSieges(codesSieges)</text>
+<line x1="862" y1="410" x2="1045" y2="410" stroke="#c2410c" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="843.1" y="389.75" width="220.8" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="953.5" y="400.135" font-size="9.5" fill="#c2410c" text-anchor="middle" font-weight="normal" font-style="normal">5. rechercherSiege(code) [vérif RG1/RG2]</text>
+<line x1="1045" y1="450" x2="862" y2="450" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<rect x="888.3199999999999" y="429.75" width="130.36" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="953.5" y="440.135" font-size="9.5" fill="#c2410c" text-anchor="middle" font-weight="normal" font-style="normal">Sièges valides &amp; libres</text>
+<line x1="862" y1="495" x2="1045" y2="495" stroke="#c2410c" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="851.0799999999999" y="474.75" width="204.84000000000003" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="953.5" y="485.135" font-size="9.5" fill="#c2410c" text-anchor="middle" font-weight="normal" font-style="normal">6. siege.reserver() pour chaque siège</text>
+<line x1="862" y1="540" x2="1390" y2="540" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arr-teal)"/>
+<rect x="1004.96" y="519.75" width="242.08" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="1126.0" y="530.135" font-size="9.5" fill="#0f766e" text-anchor="middle" font-weight="normal" font-style="normal">7. notifierObservateurs(msg) → mettreAJour()</text>
+<line x1="1390" y1="580" x2="862" y2="580" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+<rect x="1036.88" y="559.75" width="178.24" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="1126.0" y="570.135" font-size="9.5" fill="#0f766e" text-anchor="middle" font-weight="normal" font-style="normal">[NOTIFICATION] + Plan mis à jour</text>
+<line x1="848" y1="625" x2="467" y2="625" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+<rect x="600.3" y="604.75" width="114.4" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="657.5" y="615.135" font-size="9.5" fill="#0f766e" text-anchor="middle" font-weight="normal" font-style="normal">List&lt;Siege&gt; réservés</text>
+<line x1="467" y1="670" x2="660" y2="670" stroke="#a16207" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+<rect x="466.4" y="649.75" width="194.20000000000002" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="563.5" y="660.135" font-size="9.5" fill="#a16207" text-anchor="middle" font-weight="normal" font-style="normal">8. genererIdReservation() → RES-001</text>
+<line x1="467" y1="710" x2="1220" y2="710" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="698.52" y="689.75" width="289.96000000000004" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="843.5" y="700.135" font-size="9.5" fill="#334155" text-anchor="middle" font-weight="normal" font-style="normal">9. new Reservation(id, client, seance, sieges, tarif)</text>
+<line x1="467" y1="750" x2="660" y2="750" stroke="#a16207" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+<rect x="455.76" y="729.75" width="215.48000000000002" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="563.5" y="740.135" font-size="9.5" fill="#a16207" text-anchor="middle" font-weight="normal" font-style="normal">10. enregistrerReservation(reservation)</text>
+<line x1="453" y1="790" x2="277" y2="790" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr-blue)"/>
+<rect x="305.14" y="769.75" width="119.72000000000001" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="365.0" y="780.135" font-size="9.5" fill="#1d4ed8" text-anchor="middle" font-weight="normal" font-style="normal">Reservation confirmée</text>
+<line x1="263" y1="830" x2="90" y2="830" stroke="#047857" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<rect x="55.459999999999994" y="809.75" width="242.08" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="176.5" y="820.135" font-size="9.5" fill="#047857" text-anchor="middle" font-weight="normal" font-style="normal">11. Total (Stratégie RG4) + Billets formatés</text>
+<rect x="910" y="248" width="520" height="62" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+<text x="1170" y="273" font-size="10" fill="#92400e" text-anchor="middle" font-weight="bold" font-style="normal">Atomicité (RG1 / RG2) :</text>
+<text x="1170" y="293" font-size="9.3" fill="#92400e" text-anchor="middle" font-weight="normal" font-style="normal">Si un seul siège est introuvable, déjà réservé ou dupliqué → exception levée avant toute modification.</text>
+</svg>

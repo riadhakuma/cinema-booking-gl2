@@ -9,9 +9,11 @@ import modele.entites.Seance;
 import modele.singleton.GestionnaireCinema;
 import modele.strategie.StrategieTarif;
 
+/** Contrôleur MVC orchestrant la création, l'annulation et l'historique des réservations. */
 public class ControleurReservation {
     private final GestionnaireCinema gestionnaire = GestionnaireCinema.getInstance();
 
+    /** Valide les entrées, réserve les sièges atomiquement et enregistre la réservation. */
     public Reservation creerReservation(String clientId, String seanceId, List<String> codesSieges, StrategieTarif strategie) {
         Client client = gestionnaire.rechercherClientParId(clientId);
         if (client == null) {

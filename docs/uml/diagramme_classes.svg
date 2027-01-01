@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1060" viewBox="0 0 1680 1060">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#334155" stroke-width="1.3"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#0f766e" stroke-width="1.3"/>
+  </marker>
+  <marker id="arr-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#9d174d" stroke-width="1.3"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#a16207" stroke-width="1.3"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#1d4ed8" stroke-width="1.3"/>
+  </marker>
+  <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  </marker>
+  <marker id="tri-orange" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#9a3412" stroke-width="1.3"/>
+  </marker>
+  <marker id="tri-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+  </marker>
+  <marker id="tri-pink" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#9d174d" stroke-width="1.3"/>
+  </marker>
+  <marker id="dia-orange" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="12" markerHeight="8" orient="auto">
+    <path d="M 1 5 L 8 1 L 15 5 L 8 9 z" fill="#ffffff" stroke="#9a3412" stroke-width="1.2"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "DejaVu Sans", Arial, sans-serif; }
+</style>
+<rect width="1680" height="1060" fill="#ffffff"/>
+<text x="840" y="34" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="bold" font-style="normal">Diagramme de classes global — cinema-booking-gl2 (MVC + 4 Patrons GoF)</text>
+<text x="840" y="56" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal" font-style="normal">L3 ISIL B — USTHB 2026/2027  |  22 classes/interfaces Java  |  Singleton · Stratégie · Composite · Observateur</text>
+<rect x="28" y="82" width="120" height="24" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<rect x="28" y="106" width="260" height="186" rx="0" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="38" y="98" font-size="11" fill="#0f172a" text-anchor="start" font-weight="bold" font-style="normal">app</text>
+<rect x="48" y="128" width="220" height="122" rx="0" fill="#ffffff" stroke="#5b21b6" stroke-width="1.3"/>
+<rect x="48" y="128" width="220" height="26" rx="0" fill="#6d28d9" stroke="#5b21b6" stroke-width="1.3"/>
+<text x="158.0" y="146" font-size="10.8" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">Application</text>
+<text x="56" y="168" font-size="9.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ main(args: String[]) : void</text>
+<text x="56" y="181.5" font-size="9.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- creerSalle(nom) : ZoneSalle</text>
+<text x="56" y="195.0" font-size="9.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- creerRangee(l, n) : ZoneSalle</text>
+<rect x="318" y="82" width="212.0" height="24" rx="0" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
+<rect x="318" y="106" width="740" height="186" rx="0" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="328" y="98" font-size="11" fill="#0f172a" text-anchor="start" font-weight="bold" font-style="normal">vue  (MVC — Présentation)</text>
+<rect x="338" y="118" width="250" height="154" rx="0" fill="#ffffff" stroke="#065f46" stroke-width="1.3"/>
+<rect x="338" y="118" width="250" height="26" rx="0" fill="#047857" stroke="#065f46" stroke-width="1.3"/>
+<text x="463.0" y="136" font-size="10.7" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">VueConsole</text>
+<text x="346" y="158" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- cinema : ControleurCinema</text>
+<text x="346" y="171.4" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- reservations : ControleurReservation</text>
+<text x="346" y="184.8" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- vueSalle : VueSalle</text>
+<text x="346" y="198.20000000000002" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- clientActif : Client</text>
+<line x1="338" y1="203.20000000000002" x2="588" y2="203.20000000000002" stroke="#065f46" stroke-width="0.9"/>
+<text x="346" y="216.20000000000002" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ demarrer() : void</text>
+<text x="346" y="229.60000000000002" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- reserver() / annuler()</text>
+<rect x="614" y="134" width="202" height="112" rx="0" fill="#ffffff" stroke="#065f46" stroke-width="1.3"/>
+<rect x="614" y="134" width="202" height="26" rx="0" fill="#047857" stroke="#065f46" stroke-width="1.3"/>
+<text x="715.0" y="152" font-size="10.7" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">VueSalle</text>
+<text x="622" y="174" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ mettreAJour(sujet, msg)</text>
+<text x="622" y="187.4" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ afficherPlan(seance)</text>
+<rect x="838" y="134" width="200" height="112" rx="0" fill="#ffffff" stroke="#065f46" stroke-width="1.3"/>
+<rect x="838" y="134" width="200" height="26" rx="0" fill="#047857" stroke="#065f46" stroke-width="1.3"/>
+<text x="938.0" y="152" font-size="10.7" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">AfficheurNotification</text>
+<text x="846" y="174" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- FORMAT : DateTimeFormatter</text>
+<line x1="838" y1="179.0" x2="1038" y2="179.0" stroke="#065f46" stroke-width="0.9"/>
+<text x="846" y="192.0" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ mettreAJour(sujet, msg)</text>
+<rect x="1088" y="82" width="212.0" height="24" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="1088" y="106" width="564" height="186" rx="0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="1098" y="98" font-size="11" fill="#0f172a" text-anchor="start" font-weight="bold" font-style="normal">controleur  (MVC / GRASP)</text>
+<rect x="1108" y="120" width="244" height="150" rx="0" fill="#ffffff" stroke="#1e40af" stroke-width="1.3"/>
+<rect x="1108" y="120" width="244" height="26" rx="0" fill="#1d4ed8" stroke="#1e40af" stroke-width="1.3"/>
+<text x="1230.0" y="138" font-size="10.6" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">ControleurCinema</text>
+<text x="1116" y="160" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- gestionnaire : GestionnaireCinema</text>
+<line x1="1108" y1="165.0" x2="1352" y2="165.0" stroke="#1e40af" stroke-width="0.9"/>
+<text x="1116" y="178.0" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ ajouterFilm / listerFilms()</text>
+<text x="1116" y="191.3" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ ajouterSeance / listerSeances()</text>
+<text x="1116" y="204.60000000000002" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ listerSeancesParFilm(id)</text>
+<text x="1116" y="217.90000000000003" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ ajouterClient / obtenirClient</text>
+<rect x="1372" y="120" width="260" height="150" rx="0" fill="#ffffff" stroke="#1e40af" stroke-width="1.3"/>
+<rect x="1372" y="120" width="260" height="26" rx="0" fill="#1d4ed8" stroke="#1e40af" stroke-width="1.3"/>
+<text x="1502.0" y="138" font-size="10.6" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">ControleurReservation</text>
+<text x="1380" y="160" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- gestionnaire : GestionnaireCinema</text>
+<line x1="1372" y1="165.0" x2="1632" y2="165.0" stroke="#1e40af" stroke-width="0.9"/>
+<text x="1380" y="178.0" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ creerReservation(...) : Reservation</text>
+<text x="1380" y="191.3" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ genererBillets(r) : List&lt;Billet&gt;</text>
+<text x="1380" y="204.60000000000002" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ annulerReservation(id) : void</text>
+<text x="1380" y="217.90000000000003" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ listerReservations() : List</text>
+<rect x="28" y="330" width="326.0" height="24" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+<rect x="28" y="354" width="480" height="296" rx="0" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="38" y="346" font-size="11" fill="#0f172a" text-anchor="start" font-weight="bold" font-style="normal">modele.composite  (Composite — sécurité)</text>
+<rect x="142" y="368" width="252" height="118" rx="0" fill="#ffffff" stroke="#9a3412" stroke-width="1.3"/>
+<rect x="142" y="368" width="252" height="38" rx="0" fill="#c2410c" stroke="#9a3412" stroke-width="1.3"/>
+<text x="268.0" y="382" font-size="8.2" fill="#f1f5f9" text-anchor="middle" font-weight="normal" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
+<text x="268.0" y="398" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">ElementSalle</text>
+<text x="150" y="420" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getNom() : String</text>
+<text x="150" y="433.2" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ afficher(indent : String) : void</text>
+<text x="150" y="446.4" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ compterDisponibles() : int</text>
+<text x="150" y="459.59999999999997" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ compterTotal() : int</text>
+<text x="150" y="472.79999999999995" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ rechercherSiege(code) : Siege</text>
+<rect x="48" y="518" width="198" height="112" rx="0" fill="#ffffff" stroke="#9a3412" stroke-width="1.3"/>
+<rect x="48" y="518" width="198" height="26" rx="0" fill="#ea580c" stroke="#9a3412" stroke-width="1.3"/>
+<text x="147.0" y="536" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">Siege</text>
+<text x="56" y="558" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- code : String</text>
+<text x="56" y="571.2" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- reserve : boolean</text>
+<line x1="48" y1="576.2" x2="246" y2="576.2" stroke="#9a3412" stroke-width="0.9"/>
+<text x="56" y="589.2" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ reserver() / liberer()</text>
+<text x="56" y="602.4000000000001" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ isReserve() : boolean</text>
+<rect x="272" y="518" width="216" height="112" rx="0" fill="#ffffff" stroke="#9a3412" stroke-width="1.3"/>
+<rect x="272" y="518" width="216" height="26" rx="0" fill="#ea580c" stroke="#9a3412" stroke-width="1.3"/>
+<text x="380.0" y="536" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">ZoneSalle</text>
+<text x="280" y="558" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- nom : String</text>
+<text x="280" y="571.2" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- elements : List&lt;ElementSalle&gt;</text>
+<line x1="272" y1="576.2" x2="488" y2="576.2" stroke="#9a3412" stroke-width="0.9"/>
+<text x="280" y="589.2" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ ajouter(e) / retirer(e)</text>
+<text x="280" y="602.4000000000001" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getElements() : List</text>
+<rect x="538" y="355" width="272.79999999999995" height="24" rx="0" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="538" y="379" width="518" height="241" rx="0" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="548" y="371" font-size="11" fill="#0f172a" text-anchor="start" font-weight="bold" font-style="normal">modele.observateur  (Observateur)</text>
+<rect x="562" y="412" width="224" height="136" rx="0" fill="#ffffff" stroke="#115e59" stroke-width="1.3"/>
+<rect x="562" y="412" width="224" height="38" rx="0" fill="#0f766e" stroke="#115e59" stroke-width="1.3"/>
+<text x="674.0" y="426" font-size="8.299999999999999" fill="#f1f5f9" text-anchor="middle" font-weight="normal" font-style="italic">&lt;&lt;abstract&gt;&gt;</text>
+<text x="674.0" y="442" font-size="10.6" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="italic">Sujet</text>
+<text x="570" y="464" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- observateurs : List&lt;Observateur&gt;</text>
+<line x1="562" y1="469.0" x2="786" y2="469.0" stroke="#115e59" stroke-width="0.9"/>
+<text x="570" y="482.0" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ ajouterObservateur(o)</text>
+<text x="570" y="495.3" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ retirerObservateur(o)</text>
+<text x="570" y="508.6" font-size="9.1" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal"># notifierObservateurs(msg)</text>
+<rect x="824" y="434" width="210" height="92" rx="0" fill="#ffffff" stroke="#115e59" stroke-width="1.3"/>
+<rect x="824" y="434" width="210" height="38" rx="0" fill="#0f766e" stroke="#115e59" stroke-width="1.3"/>
+<text x="929.0" y="448" font-size="8.399999999999999" fill="#f1f5f9" text-anchor="middle" font-weight="normal" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
+<text x="929.0" y="464" font-size="10.7" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">Observateur</text>
+<text x="832" y="486" font-size="9.2" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ mettreAJour(s : Sujet, msg)</text>
+<rect x="1180" y="330" width="242.39999999999998" height="24" rx="0" fill="#fef08a" stroke="#ca8a04" stroke-width="1.2"/>
+<rect x="1180" y="354" width="472" height="296" rx="0" fill="#fefce8" stroke="#ca8a04" stroke-width="1.2"/>
+<text x="1190" y="346" font-size="11" fill="#0f172a" text-anchor="start" font-weight="bold" font-style="normal">modele.singleton  (Singleton)</text>
+<rect x="1202" y="368" width="428" height="258" rx="0" fill="#ffffff" stroke="#854d0e" stroke-width="1.3"/>
+<rect x="1202" y="368" width="428" height="26" rx="0" fill="#a16207" stroke="#854d0e" stroke-width="1.3"/>
+<text x="1416.0" y="386" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">GestionnaireCinema</text>
+<text x="1210" y="408" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- instance : GestionnaireCinema  (static)</text>
+<text x="1210" y="421.2" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- films : List&lt;Film&gt;</text>
+<text x="1210" y="434.4" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- seances : List&lt;Seance&gt;</text>
+<text x="1210" y="447.59999999999997" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- clients : List&lt;Client&gt;</text>
+<text x="1210" y="460.79999999999995" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- reservations : List&lt;Reservation&gt;</text>
+<text x="1210" y="473.99999999999994" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- compteurReservation : int</text>
+<line x1="1202" y1="478.99999999999994" x2="1630" y2="478.99999999999994" stroke="#854d0e" stroke-width="0.9"/>
+<text x="1210" y="491.99999999999994" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- GestionnaireCinema()</text>
+<text x="1210" y="505.19999999999993" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getInstance() : GestionnaireCinema  (static)</text>
+<text x="1210" y="518.4" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ ajouter / rechercher / get Film, Seance, Client</text>
+<text x="1210" y="531.6" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ enregistrer / rechercher / get Reservation</text>
+<text x="1210" y="544.8000000000001" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ genererIdReservation() : String</text>
+<text x="1210" y="558.0000000000001" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ reinitialiser() : void</text>
+<rect x="28" y="690" width="242.39999999999998" height="24" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<rect x="28" y="714" width="1028" height="314" rx="0" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="38" y="706" font-size="11" fill="#0f172a" text-anchor="start" font-weight="bold" font-style="normal">modele.entites  (Cœur métier)</text>
+<rect x="48" y="738" width="174" height="176" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<rect x="48" y="738" width="174" height="26" rx="0" fill="#334155" stroke="#1e293b" stroke-width="1.3"/>
+<text x="135.0" y="756" font-size="10.3" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">Film</text>
+<text x="56" y="778" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- id : String</text>
+<text x="56" y="791.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- titre : String</text>
+<text x="56" y="804.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- genre : String</text>
+<text x="56" y="817.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- dureeMinutes : int</text>
+<text x="56" y="830.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- synopsis : String</text>
+<line x1="48" y1="835.0" x2="222" y2="835.0" stroke="#1e293b" stroke-width="0.9"/>
+<text x="56" y="848.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getters()</text>
+<text x="56" y="861.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ toString()</text>
+<rect x="242" y="728" width="206" height="224" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<rect x="242" y="728" width="206" height="26" rx="0" fill="#334155" stroke="#1e293b" stroke-width="1.3"/>
+<text x="345.0" y="746" font-size="10.3" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">Seance</text>
+<text x="250" y="768" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- id : String</text>
+<text x="250" y="781.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- film : Film</text>
+<text x="250" y="794.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- horaire : LocalDateTime</text>
+<text x="250" y="807.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- salle : ZoneSalle</text>
+<text x="250" y="820.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- prixBase : double</text>
+<line x1="242" y1="825.0" x2="448" y2="825.0" stroke="#1e293b" stroke-width="0.9"/>
+<text x="250" y="838.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getPlacesDisponibles()</text>
+<text x="250" y="851.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getCapaciteTotale()</text>
+<text x="250" y="864.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ trouverSiege(code)</text>
+<text x="250" y="877.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ reserverSieges(codes)</text>
+<text x="250" y="890.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ libererSieges(sieges)</text>
+<rect x="468" y="728" width="214" height="240" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<rect x="468" y="728" width="214" height="26" rx="0" fill="#334155" stroke="#1e293b" stroke-width="1.3"/>
+<text x="575.0" y="746" font-size="10.3" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">Reservation</text>
+<text x="476" y="768" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- id : String</text>
+<text x="476" y="781.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- client : Client</text>
+<text x="476" y="794.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- seance : Seance</text>
+<text x="476" y="807.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- sieges : List&lt;Siege&gt;</text>
+<text x="476" y="820.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- strategieTarif : StrategieTarif</text>
+<text x="476" y="833.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- statut : Statut</text>
+<line x1="468" y1="838.0" x2="682" y2="838.0" stroke="#1e293b" stroke-width="0.9"/>
+<text x="476" y="851.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ calculerMontant() : double</text>
+<text x="476" y="864.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ setStrategieTarif(s)</text>
+<text x="476" y="877.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ genererBillets() : List&lt;Billet&gt;</text>
+<text x="476" y="890.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ annuler() : void</text>
+<rect x="702" y="738" width="166" height="178" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<rect x="702" y="738" width="166" height="26" rx="0" fill="#334155" stroke="#1e293b" stroke-width="1.3"/>
+<text x="785.0" y="756" font-size="10.3" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">Billet</text>
+<text x="710" y="778" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- codeBillet : String</text>
+<text x="710" y="791.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- reservation : Reservation</text>
+<text x="710" y="804.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- siege : Siege</text>
+<text x="710" y="817.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- prixFinal : double</text>
+<line x1="702" y1="822.0" x2="868" y2="822.0" stroke="#1e293b" stroke-width="0.9"/>
+<text x="710" y="835.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getters()</text>
+<text x="710" y="848.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ formaterBillet()</text>
+<rect x="888" y="738" width="148" height="172" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<rect x="888" y="738" width="148" height="26" rx="0" fill="#334155" stroke="#1e293b" stroke-width="1.3"/>
+<text x="962.0" y="756" font-size="10.3" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">Client</text>
+<text x="896" y="778" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- id : String</text>
+<text x="896" y="791.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- nom : String</text>
+<text x="896" y="804.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- email : String</text>
+<text x="896" y="817.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- telephone : String</text>
+<line x1="888" y1="822.0" x2="1036" y2="822.0" stroke="#1e293b" stroke-width="0.9"/>
+<text x="896" y="835.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getters()</text>
+<text x="896" y="848.0" font-size="8.8" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ toString()</text>
+<rect x="1088" y="690" width="242.39999999999998" height="24" rx="0" fill="#fce7f3" stroke="#db2777" stroke-width="1.2"/>
+<rect x="1088" y="714" width="564" height="314" rx="0" fill="#fdf2f8" stroke="#db2777" stroke-width="1.2"/>
+<text x="1098" y="706" font-size="11" fill="#0f172a" text-anchor="start" font-weight="bold" font-style="normal">modele.strategie  (Stratégie)</text>
+<rect x="1182" y="728" width="376" height="108" rx="0" fill="#ffffff" stroke="#9d174d" stroke-width="1.3"/>
+<rect x="1182" y="728" width="376" height="38" rx="0" fill="#be185d" stroke="#9d174d" stroke-width="1.3"/>
+<text x="1370.0" y="742" font-size="8.2" fill="#f1f5f9" text-anchor="middle" font-weight="normal" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
+<text x="1370.0" y="758" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">StrategieTarif</text>
+<text x="1190" y="780" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ calculerPrix(prixBase : double) : double</text>
+<text x="1190" y="793.2" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getNomTarif() : String</text>
+<text x="1190" y="806.4000000000001" font-size="9.0" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ appliquerCoefficient(prix, coeff) : double (static)</text>
+<rect x="1106" y="892" width="124" height="102" rx="0" fill="#ffffff" stroke="#9d174d" stroke-width="1.3"/>
+<rect x="1106" y="892" width="124" height="26" rx="0" fill="#db2777" stroke="#9d174d" stroke-width="1.3"/>
+<text x="1168.0" y="910" font-size="9.8" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">TarifNormal</text>
+<text x="1114" y="932" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- COEFF = 1.00</text>
+<line x1="1106" y1="937.0" x2="1230" y2="937.0" stroke="#9d174d" stroke-width="0.9"/>
+<text x="1114" y="950.0" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ calculerPrix()</text>
+<text x="1114" y="962.5" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getNomTarif()</text>
+<line x1="1168" y1="892" x2="1250" y2="836" stroke="#9d174d" stroke-width="1.1" stroke-dasharray="5,3" marker-end="url(#tri-pink)"/>
+<rect x="1240" y="892" width="124" height="102" rx="0" fill="#ffffff" stroke="#9d174d" stroke-width="1.3"/>
+<rect x="1240" y="892" width="124" height="26" rx="0" fill="#db2777" stroke="#9d174d" stroke-width="1.3"/>
+<text x="1302.0" y="910" font-size="9.8" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">TarifEtudiant</text>
+<text x="1248" y="932" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- COEFF = 0.75</text>
+<line x1="1240" y1="937.0" x2="1364" y2="937.0" stroke="#9d174d" stroke-width="0.9"/>
+<text x="1248" y="950.0" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ calculerPrix()</text>
+<text x="1248" y="962.5" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getNomTarif()</text>
+<line x1="1302" y1="892" x2="1330" y2="836" stroke="#9d174d" stroke-width="1.1" stroke-dasharray="5,3" marker-end="url(#tri-pink)"/>
+<rect x="1374" y="892" width="124" height="102" rx="0" fill="#ffffff" stroke="#9d174d" stroke-width="1.3"/>
+<rect x="1374" y="892" width="124" height="26" rx="0" fill="#db2777" stroke="#9d174d" stroke-width="1.3"/>
+<text x="1436.0" y="910" font-size="9.8" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">TarifVIP</text>
+<text x="1382" y="932" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- COEFF = 1.40</text>
+<line x1="1374" y1="937.0" x2="1498" y2="937.0" stroke="#9d174d" stroke-width="0.9"/>
+<text x="1382" y="950.0" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ calculerPrix()</text>
+<text x="1382" y="962.5" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getNomTarif()</text>
+<line x1="1436" y1="892" x2="1410" y2="836" stroke="#9d174d" stroke-width="1.1" stroke-dasharray="5,3" marker-end="url(#tri-pink)"/>
+<rect x="1508" y="892" width="124" height="102" rx="0" fill="#ffffff" stroke="#9d174d" stroke-width="1.3"/>
+<rect x="1508" y="892" width="124" height="26" rx="0" fill="#db2777" stroke="#9d174d" stroke-width="1.3"/>
+<text x="1570.0" y="910" font-size="9.8" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="normal">TarifEnfant</text>
+<text x="1516" y="932" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">- COEFF = 0.60</text>
+<line x1="1508" y1="937.0" x2="1632" y2="937.0" stroke="#9d174d" stroke-width="0.9"/>
+<text x="1516" y="950.0" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ calculerPrix()</text>
+<text x="1516" y="962.5" font-size="8.3" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">+ getNomTarif()</text>
+<line x1="1570" y1="892" x2="1490" y2="836" stroke="#9d174d" stroke-width="1.1" stroke-dasharray="5,3" marker-end="url(#tri-pink)"/>
+<line x1="146" y1="518" x2="224" y2="486" stroke="#9a3412" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#tri-orange)"/>
+<line x1="354" y1="518" x2="304" y2="486" stroke="#9a3412" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#tri-orange)"/>
+<line x1="426" y1="518" x2="384" y2="486" stroke="#9a3412" stroke-width="1.2" marker-start="url(#dia-orange)"/>
+<rect x="410.48" y="495.25" width="27.040000000000003" height="13.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="424" y="504.805" font-size="8.5" fill="#9a3412" text-anchor="middle" font-weight="normal" font-style="normal">0..*</text>
+<line x1="786" y1="480" x2="824" y2="480" stroke="#0f766e" stroke-width="1.2" marker-end="url(#arr-teal)"/>
+<rect x="791.48" y="459.25" width="27.040000000000003" height="13.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="805" y="468.805" font-size="8.5" fill="#0f766e" text-anchor="middle" font-weight="normal" font-style="normal">0..*</text>
+<polyline points="392,728 392,672 674,672 674,548" fill="none" stroke="#0f766e" stroke-width="1.3" marker-end="url(#tri-teal)"/>
+<rect x="509.34" y="665.25" width="41.32" height="13.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="530" y="674.805" font-size="8.5" fill="#0f766e" text-anchor="middle" font-weight="normal" font-style="normal">extends</text>
+<polyline points="715,246 715,314 900,314 900,434" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#tri-teal)"/>
+<polyline points="938,246 938,434" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#tri-teal)"/>
+<line x1="345" y1="728" x2="345" y2="630" stroke="#9a3412" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="338.62" y="665.25" width="12.760000000000002" height="13.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="345" y="674.805" font-size="8.5" fill="#9a3412" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="242" y1="826" x2="222" y2="826" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+<line x1="468" y1="826" x2="448" y2="826" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+<line x1="702" y1="826" x2="682" y2="826" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="575,968 575,998 962,998 962,910" fill="none" stroke="#334155" stroke-width="1.1" marker-end="url(#arr)"/>
+<rect x="740.2" y="991.25" width="55.6" height="13.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="768" y="1000.805" font-size="8.5" fill="#334155" text-anchor="middle" font-weight="normal" font-style="normal">client (1)</text>
+<polyline points="635,968 635,1016 1070,1016 1070,782 1182,782" fill="none" stroke="#9d174d" stroke-width="1.3" marker-end="url(#arr-pink)"/>
+<rect x="1087.14" y="759.35" width="77.72000000000001" height="13.3" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="1126" y="768.739" font-size="8.3" fill="#9d174d" text-anchor="middle" font-weight="normal" font-style="normal">strategie (RG4)</text>
+<polyline points="1230,270 1230,314 1320,314 1320,368" fill="none" stroke="#a16207" stroke-width="1.2" marker-end="url(#arr-amber)"/>
+<line x1="1502" y1="270" x2="1502" y2="368" stroke="#a16207" stroke-width="1.2" marker-end="url(#arr-amber)"/>
+<rect x="1377.06" y="307.25" width="69.88" height="13.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="1412" y="316.805" font-size="8.5" fill="#a16207" text-anchor="middle" font-weight="normal" font-style="normal">getInstance()</text>
+<line x1="588" y1="190" x2="614" y2="190" stroke="#047857" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="464,118 464,98 1228,98 1228,120" fill="none" stroke="#1d4ed8" stroke-width="1.1" marker-end="url(#arr-blue)"/>
+<rect x="733.0" y="91.25" width="246.00000000000003" height="13.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="856" y="100.805" font-size="8.5" fill="#1d4ed8" text-anchor="middle" font-weight="normal" font-style="normal">délègue à ControleurCinema &amp; ControleurReservation</text>
+<line x1="268" y1="190" x2="338" y2="190" stroke="#6d28d9" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+<rect x="287.1" y="167.25" width="31.8" height="13.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="303" y="176.805" font-size="8.5" fill="#6d28d9" text-anchor="middle" font-weight="normal" font-style="normal">câble</text>
+</svg>
